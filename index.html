@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kauselya A — Senior .NET Developer</title>
+<meta name="description" content="Senior .NET Developer in Chennai. Builds C# and Selenium automation that checks insurance eligibility and claim status across six US dental payer portals, about 6,000 records a day.">
+<link rel="canonical" href="https://kauselya.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kauselya.vercel.app/">
+<meta property="og:title" content="Kauselya A — Senior .NET Developer">
+<meta property="og:description" content="C#, ASP.NET Core and Selenium automation: about 6,000 insurance records a day, from 10 minutes to 2–3 minutes per record.">
+<meta name="theme-color" content="#0A0B10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0B10; --panel:#101219; --panel-2:#151824; --panel-3:#1C2030;
+  --ink:#EEF0F5; --muted:#979DAD; --dim:#5F6576;
+  --acc:#A594F9; --acc-2:#BCAFFB; --acc-soft:rgba(165,148,249,.12); --acc-line:rgba(165,148,249,.35);
+  --green:#4FC88C; --red:#E5735F; --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.13);
+  --maxw:1160px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; overflow-x:clip;}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+a{color:inherit; text-decoration:none;}
+img{display:block;}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;}
+.wrap{max-width:var(--maxw); margin:0 auto; padding-left:32px; padding-right:32px;}
+:focus-visible{outline:2px solid var(--acc); outline-offset:3px; border-radius:8px;}
+
+/* backdrop */
+.backdrop{position:fixed; inset:0; z-index:0; pointer-events:none;}
+.backdrop .grid{position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.024) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.024) 1px,transparent 1px); background-size:56px 56px; mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);}
+.backdrop .glow{position:absolute; width:1000px; height:1000px; right:-340px; top:-400px; border-radius:50%; background:radial-gradient(circle,rgba(165,148,249,.10),transparent 60%);}
+.backdrop .glow2{position:absolute; width:800px; height:800px; left:-380px; bottom:-380px; border-radius:50%; background:radial-gradient(circle,rgba(165,148,249,.05),transparent 60%);}
+header,main,footer{position:relative; z-index:1;}
+
+/* shared */
+.badge{display:inline-flex; align-items:center; gap:8px; padding:5px 12px; border-radius:999px; border:1px solid var(--acc-line); background:var(--acc-soft); color:var(--acc); font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;}
+.badge::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor;}
+.badge.live{border-color:rgba(79,200,140,.35); background:rgba(79,200,140,.08); color:var(--green);}
+.badge.live::before{animation:ping 2.2s infinite;}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(79,200,140,.55);}70%{box-shadow:0 0 0 8px rgba(79,200,140,0);}100%{box-shadow:0 0 0 0 rgba(79,200,140,0);}}
+.sec-title{font-size:clamp(32px,4.4vw,54px); line-height:1.05; letter-spacing:-0.035em; font-weight:800; margin:16px 0 14px;}
+.sec-title .dot{color:var(--acc);}
+.sec-lede{font-size:17px; color:var(--muted); max-width:38em; margin:0;}
+.sec-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:44px; padding-bottom:26px; border-bottom:1px solid var(--line);}
+.tagm{font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:.04em; color:var(--muted); padding:5px 11px; border-radius:999px; border:1px solid var(--line-2); background:rgba(255,255,255,.02); white-space:nowrap;}
+.tagm b{color:var(--acc); font-weight:600;}
+.card{background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line); border-radius:24px; box-shadow:inset 0 1px 0 rgba(255,255,255,.03);}
+.btn{display:inline-flex; align-items:center; gap:10px; height:50px; padding:0 22px; border-radius:999px; font-weight:600; font-size:15px; border:1px solid var(--line-2); background:rgba(255,255,255,.03); transition:transform .15s,border-color .2s,background .2s; cursor:pointer; color:var(--ink); font-family:inherit;}
+.btn:hover{border-color:var(--acc); transform:translateY(-1px);}
+.btn.acc{background:var(--acc); color:#140F2B; border-color:var(--acc); padding-right:8px;}
+.btn.acc i{width:34px; height:34px; border-radius:50%; background:rgba(0,0,0,.16); display:grid; place-items:center; font-style:normal;}
+.btn.acc:hover{background:var(--acc-2);}
+section.block{padding-top:110px; padding-bottom:30px;}
+[data-reveal]{opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease),transform .7s var(--ease);}
+[data-reveal].in{opacity:1; transform:none;}
+
+/* nav */
+.nav{position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:50; width:min(calc(100% - 32px),var(--maxw)); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 8px 8px 10px; border-radius:999px; background:rgba(16,18,25,.78); border:1px solid var(--line-2); backdrop-filter:blur(14px);}
+.who{display:flex; align-items:center; gap:10px; font-weight:700;}
+.who .av{width:36px; height:36px; border-radius:50%; overflow:hidden; background:linear-gradient(135deg,#7C6CF0,#B9A9FF); display:grid; place-items:center; font-size:13px; font-weight:800; color:#140F2B; position:relative;}
+.who .av img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+.pills{display:flex; gap:2px; list-style:none; margin:0; padding:0;}
+.pills a{display:block; padding:8px 14px; border-radius:999px; font-size:14px; color:var(--muted); transition:color .2s,background .2s;}
+.pills a:hover,.pills a.active{color:var(--ink); background:rgba(255,255,255,.06);}
+.nav .btn{height:40px; font-size:14px;}
+
+/* hero */
+.hero{padding-top:150px; padding-bottom:40px; display:grid; grid-template-columns:1.25fr .75fr; gap:48px; align-items:center;}
+.hero h1{font-size:clamp(44px,6.6vw,84px); line-height:.98; letter-spacing:-0.045em; font-weight:800; margin:22px 0 22px;}
+.hero h1 span{color:var(--acc);}
+.hero .lead{font-size:19px; color:#C4C8D3; max-width:31em; margin:0 0 30px;}
+.hero .lead b{color:var(--ink);}
+.cta{display:flex; gap:12px; flex-wrap:wrap;}
+.portrait{position:relative; justify-self:end; width:100%; max-width:360px;}
+.portrait .frame{aspect-ratio:4/5; border-radius:28px; overflow:hidden; border:1px solid var(--line-2); background:radial-gradient(circle at 30% 20%,#2A2450,#12131C 70%); display:grid; place-items:center; position:relative;}
+.portrait .mono-av{font-size:96px; font-weight:800; letter-spacing:-0.04em; color:transparent; background:linear-gradient(135deg,#B9A9FF,#7C6CF0); -webkit-background-clip:text; background-clip:text;}
+.portrait img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+.portrait .chip{position:absolute; left:-26px; bottom:28px; padding:12px 14px; border-radius:16px; background:rgba(16,18,25,.92); border:1px solid var(--line-2); backdrop-filter:blur(10px); font-size:13px; box-shadow:0 20px 40px -20px rgba(0,0,0,.8);}
+.portrait .chip b{display:block; font-size:15px;}
+.portrait .chip small{color:var(--muted);}
+
+/* impact strip */
+.impact{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:40px;}
+.impact .card{padding:22px 22px 20px;}
+.impact strong{display:block; font-size:clamp(28px,3.2vw,40px); letter-spacing:-0.03em; line-height:1.05;}
+.impact strong em{font-style:normal; color:var(--acc);}
+.impact span{display:block; color:var(--muted); font-size:14px; margin-top:6px;}
+
+/* about */
+.about-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:18px;}
+.about-grid .card{padding:30px;}
+.about-grid p{margin:0 0 14px; color:#C4C8D3; font-size:16.5px;}
+.about-grid p:last-child{margin:0;}
+.facts{list-style:none; margin:0; padding:0;}
+.facts li{display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); font-size:14.5px;}
+.facts li:last-child{border-bottom:0;}
+.facts span{color:var(--muted);}
+.facts b{text-align:right;}
+
+/* work stack */
+.stack{display:flex; flex-direction:column; gap:28px;}
+.proj{position:sticky; top:96px; display:flex; flex-direction:column; padding:28px 32px 0; border-radius:28px; background:linear-gradient(180deg,#151824,#0F1118); border:1px solid var(--line-2); box-shadow:0 -30px 60px -30px rgba(0,0,0,.9);}
+.ptop{display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--line);}
+.ptop .l{display:flex; align-items:center; gap:10px;}
+.cnt{font-size:12.5px; color:var(--muted); padding:4px 10px; border:1px solid var(--line-2); border-radius:999px;}
+.cnt b{color:var(--ink);}
+.yr{font-size:12.5px; color:var(--muted); letter-spacing:.06em;}
+.pbody{display:grid; grid-template-columns:1fr 1.05fr; gap:40px; padding:34px 0 34px; align-items:center;}
+.kick{font-size:12px; letter-spacing:.1em; color:var(--acc); font-weight:600; margin:0 0 12px;}
+.proj h3{font-size:clamp(26px,3vw,38px); letter-spacing:-0.03em; line-height:1.1; margin:0 0 14px;}
+.proj .d{color:#BFC3CE; font-size:16px; margin:0 0 18px;}
+.feat{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+.feat span{font-size:13px; padding:6px 12px; border-radius:10px; border:1px solid var(--line-2); background:rgba(255,255,255,.02); display:inline-flex; gap:7px; align-items:center;}
+.feat span::before{content:"✦"; color:var(--acc); font-size:10px;}
+.tech{display:flex; flex-wrap:wrap; gap:7px;}
+.tech span{font-family:"JetBrains Mono",monospace; font-size:12px; padding:4px 10px; border-radius:8px; background:var(--panel-3); border:1px solid var(--line); color:#C9CDD8;}
+.pfoot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:16px 0 18px; border-top:1px solid var(--line); font-size:12px; color:var(--dim); letter-spacing:.06em;}
+.pfoot span:last-child{color:var(--muted);}
+
+/* pipeline diagram */
+.pipe{border-radius:20px; background:#0C0E15; border:1px solid var(--line-2); padding:22px;}
+.pipe .row{display:grid; grid-template-columns:1fr 26px 1fr 26px 1fr; align-items:center; gap:4px;}
+.node{border-radius:14px; border:1px solid var(--line-2); background:var(--panel-2); padding:12px; font-size:12.5px; min-height:94px;}
+.node b{display:block; font-size:13.5px; margin-bottom:4px;}
+.node small{color:var(--muted); display:block; line-height:1.4;}
+.node.hi{border-color:var(--acc-line); background:linear-gradient(180deg,rgba(165,148,249,.14),rgba(165,148,249,.04));}
+.arrow{height:2px; background:linear-gradient(90deg,var(--acc-line),var(--acc)); position:relative;}
+.arrow::after{content:""; position:absolute; right:-1px; top:-4px; border-left:7px solid var(--acc); border-top:5px solid transparent; border-bottom:5px solid transparent;}
+.payers{display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:8px;}
+.payers i{display:block; height:18px; border-radius:5px; background:rgba(255,255,255,.06); border:1px solid var(--line); font-style:normal; font-size:10px; color:var(--muted); text-align:center; line-height:16px;}
+.runs{margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.runs div{border-radius:12px; border:1px solid var(--line); padding:10px 12px; font-size:12.5px; background:rgba(255,255,255,.02);}
+.runs b{display:block; font-size:13px;}
+.runs small{color:var(--muted);}
+.out{margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.out div{border-radius:12px; padding:10px 12px; font-size:12.5px; border:1px solid rgba(79,200,140,.3); background:rgba(79,200,140,.06);}
+.out b{display:block; color:var(--green);}
+.out small{color:var(--muted);}
+
+/* browser mockups */
+.browser{border-radius:18px; overflow:hidden; border:1px solid var(--line-2); background:#0C0E15; box-shadow:0 40px 80px -40px rgba(165,148,249,.25);}
+.bar{display:flex; align-items:center; gap:6px; padding:10px 12px; border-bottom:1px solid var(--line); background:#11131B;}
+.bar i{width:9px; height:9px; border-radius:50%; background:#2A2E3A;}
+.bar .url{margin-left:10px; flex:1; font-size:11px; color:var(--muted); padding:4px 10px; border-radius:7px; background:rgba(255,255,255,.04);}
+.scr{background:#F4F5F8; color:#171923; padding:18px; font-size:12px; min-height:300px;}
+.scr h4{margin:0 0 4px; font-size:15px;}
+.scr .sub{color:#6E7382; margin-bottom:14px;}
+.q{background:#fff; border:1px solid #E3E5EB; border-radius:12px; padding:12px; margin-bottom:10px;}
+.q b{display:block; margin-bottom:8px;}
+.opt{display:flex; align-items:center; gap:8px; padding:7px 9px; border-radius:8px; border:1px solid #E3E5EB; margin-bottom:6px;}
+.opt::before{content:""; width:12px; height:12px; border-radius:50%; border:2px solid #B9BDC8;}
+.opt.sel{border-color:#8C7AF2; background:#F1EEFF;}
+.opt.sel::before{border-color:#6E5BE8; background:radial-gradient(circle,#6E5BE8 40%,transparent 45%);}
+.qfoot{display:flex; justify-content:space-between; align-items:center; margin-top:10px;}
+.qfoot span{color:#6E7382;}
+.qfoot em{font-style:normal; background:#6E5BE8; color:#fff; padding:6px 12px; border-radius:8px; font-weight:700;}
+.tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;}
+.tiles div{background:#fff; border:1px solid #E3E5EB; border-radius:10px; padding:10px;}
+.tiles small{display:block; color:#6E7382;}
+.tiles b{font-size:14px;}
+.tiles .ok b{color:#1F8A5A;} .tiles .bad b{color:#C2452F;}
+.tbl{background:#fff; border:1px solid #E3E5EB; border-radius:10px; overflow:hidden;}
+.tbl .r{display:grid; grid-template-columns:1.4fr .8fr .8fr; padding:8px 10px; border-bottom:1px solid #EEF0F4;}
+.tbl .r:first-child{color:#6E7382; font-weight:600; background:#FAFAFC;}
+.tbl .r:last-child{border-bottom:0;}
+.pill{display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:700;}
+.pill.ok{background:#E3F5EB; color:#1F7A4F;} .pill.bad{background:#FCE7E3; color:#B0412D;}
+.mbar{height:7px; border-radius:4px; background:#EEF0F4; overflow:hidden; display:flex;}
+.mbar i{display:block; height:100%;}
+
+.term{border-radius:18px; overflow:hidden; border:1px solid var(--line-2); background:#0B0D13; box-shadow:0 40px 80px -40px rgba(165,148,249,.25);}
+.term pre{margin:0; padding:20px 22px; font-size:13px; line-height:1.75; color:#C9CDD8; min-height:240px; white-space:pre-wrap;}
+.term .pr{color:var(--acc);} .term .ok{color:#4FC88C;} .term .bad{color:#E5735F;}
+.term .gbar,.term .rbar{display:inline-block; height:10px; border-radius:3px; vertical-align:middle;}
+.term .gbar{width:58%; background:#3BB273;} .term .rbar{width:9%; background:#E5735F;}
+.term .cur{display:inline-block; width:8px; height:15px; background:var(--acc); vertical-align:middle; animation:blink 1s steps(1) infinite;}
+@keyframes blink{50%{opacity:0;}}
+.term .note{padding:0 22px 14px; font-size:11px; color:var(--dim);}
+/* experience */
+.tl{position:relative; padding-left:34px;}
+.tl::before{content:""; position:absolute; left:9px; top:8px; bottom:8px; width:2px; background:linear-gradient(180deg,var(--acc),rgba(165,148,249,.1));}
+.tli{position:relative; margin-bottom:22px; padding:26px 28px;}
+.tli::before{content:""; position:absolute; left:-31px; top:32px; width:14px; height:14px; border-radius:50%; background:var(--bg); border:3px solid var(--acc);}
+.tli .h{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline; margin-bottom:4px;}
+.tli h3{margin:0; font-size:22px; letter-spacing:-0.02em;}
+.tli .when{font-size:12.5px; color:var(--muted);}
+.tli .org{color:var(--acc); font-weight:600; margin-bottom:14px; font-size:14.5px;}
+.tli ul{margin:0; padding-left:18px; color:#C4C8D3;}
+.tli li{margin-bottom:8px;}
+.tli li::marker{color:var(--acc);}
+
+/* skills */
+.sk{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+.sk .card{padding:24px;}
+.sk h3{margin:0 0 4px; font-size:17px;}
+.sk p{margin:0 0 14px; color:var(--muted); font-size:14px;}
+.sk .tech{margin:0;}
+.sk .card.wide{grid-column:span 2;}
+.learning{display:flex; align-items:center; gap:10px; font-size:14px; color:var(--muted);}
+.learning b{color:var(--ink);}
+
+/* education */
+.edu{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+.edu .card{padding:24px;}
+.edu .yr2{font-size:12px; color:var(--acc); letter-spacing:.08em;}
+.edu h3{margin:8px 0 6px; font-size:18px; line-height:1.25;}
+.edu p{margin:0; color:var(--muted); font-size:14px;}
+.edu ul{margin:6px 0 0; padding-left:18px; color:#C4C8D3; font-size:14.5px;}
+.edu li{margin-bottom:6px;}
+
+/* contact */
+.contact{display:grid; grid-template-columns:1.3fr 1fr; gap:16px;}
+.contact .card{padding:30px;}
+.contact .big{font-size:clamp(22px,2.6vw,30px); font-weight:700; letter-spacing:-0.02em; word-break:break-all;}
+.contact .row2{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;}
+.ch{display:flex; justify-content:space-between; align-items:center; padding:18px 4px; border-bottom:1px solid var(--line); font-weight:600;}
+.ch:last-child{border-bottom:0;}
+.ch small{display:block; color:var(--muted); font-weight:500;}
+.ch i{font-style:normal; color:var(--acc); font-size:20px;}
+footer{padding:60px 0 40px; color:var(--dim); font-size:13px;}
+footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:24px;}
+
+/* responsive */
+@media (max-width:960px){
+  .pills{display:none;}
+  .hero{grid-template-columns:1fr; padding-top:120px;}
+  .portrait{justify-self:start; max-width:300px;}
+  .impact{grid-template-columns:1fr 1fr;}
+  .about-grid,.contact{grid-template-columns:1fr;}
+  .pbody{grid-template-columns:1fr; gap:26px;}
+  .proj{position:relative; top:auto;}
+  .sk,.edu{grid-template-columns:1fr;}
+  .sk .card.wide{grid-column:auto;}
+}
+@media (max-width:560px){
+  .wrap{padding-left:18px; padding-right:18px;}
+  .proj{padding:22px 18px 0;}
+  .pipe .row{grid-template-columns:1fr; gap:8px;}
+  .arrow{height:18px; width:2px; margin:0 auto; background:linear-gradient(180deg,var(--acc-line),var(--acc));}
+  .arrow::after{right:-4px; top:auto; bottom:-1px; border-left:5px solid transparent; border-right:5px solid transparent; border-top:7px solid var(--acc); border-bottom:0;}
+  .portrait .chip{left:12px;}
+  .nav .who > span:last-child{display:none;}
+}
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1; transform:none; transition:none;} html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="grid"></div><div class="glow"></div><div class="glow2"></div></div>
+
+<header class="nav">
+  <a class="who" href="#top"><span class="av">KA<img src="kauselya.jpg" alt="" onerror="this.remove()"></span><span>Kauselya A</span></a>
+  <ul class="pills" id="pills">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn acc" href="#contact">Get in touch <i>→</i></a>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <span class="badge live">Senior .NET Developer · Chennai</span>
+      <h1>I turn hours of portal work into <span>minutes of automation.</span></h1>
+      <p class="lead">Senior .NET Developer in Chennai with about 4 years building <b>C# and Selenium automation</b>, <b>ASP.NET Core APIs</b> and <b>SQL Server</b> systems for US dental revenue-cycle operations.</p>
+      <div class="cta">
+        <a class="btn acc" href="mailto:kauselyaarivazhagan2000@gmail.com">Email me <i>↗</i></a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+        <a class="btn" id="liTop" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="frame"><span class="mono-av">KA</span><img src="kauselya.jpg" alt="Kauselya A" onerror="this.remove()"></div>
+      <div class="chip"><b>Senior Developer</b><small>Since January 2025</small></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="impact">
+      <div class="card" data-reveal><strong>~<em>6,000</em></strong><span>insurance records processed a day by automation</span></div>
+      <div class="card" data-reveal><strong><em>10</em> → 2–3 min</strong><span>handling time per record, before and after</span></div>
+      <div class="card" data-reveal><strong><em>6</em> portals</strong><span>US dental insurance payers automated</span></div>
+      <div class="card" data-reveal><strong><em>20%</em></strong><span>faster data retrieval through ASP.NET Core APIs</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="wrap block" id="about">
+    <div class="sec-head">
+      <div><span class="badge" data-reveal>About</span><h2 class="sec-title" data-reveal>Reliable automation for work that can't go wrong<span class="dot">.</span></h2></div>
+    </div>
+    <div class="about-grid">
+      <div class="card" data-reveal>
+        <p>Dental practices in the US can't treat or bill a patient until they know what the patient's insurance covers. Checking that by hand means logging in to each insurer's website, finding the patient and copying details across, about 10 minutes for every record.</p>
+        <p>I build the C# automation that does this instead. It signs in to six insurance payer portals, checks each patient's eligibility, captures claim status and details, stores the results in SQL Server and enters them into the practice-management system. Today it handles about 6,000 records a day at 2–3 minutes each.</p>
+        <p>I work directly with clients to agree requirements and get them approved, review code, and guide colleagues across projects. Next, I'm starting work on Microsoft Azure.</p>
+      </div>
+      <div class="card" data-reveal>
+        <ul class="facts">
+          <li><span>Role</span><b>Senior Developer</b></li>
+          <li><span>Company</span><b>Medusind Solutions</b></li>
+          <li><span>Experience</span><b>~4 years (since Jan 2023)</b></li>
+          <li><span>Core stack</span><b>C# · ASP.NET Core · SQL Server</b></li>
+          <li><span>Speciality</span><b>Web automation &amp; integration</b></li>
+          <li><span>Education</span><b>MCA, 2023</b></li>
+          <li><span>Based in</span><b>Chennai, India</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="wrap block" id="work">
+    <div class="sec-head">
+      <div><span class="badge" data-reveal>Selected work</span><h2 class="sec-title" data-reveal>What I've built<span class="dot">.</span></h2><p class="sec-lede" data-reveal>Production systems used every day. Client and insurer names are kept private.</p></div>
+      <span class="tagm" data-reveal><b>03</b> / 03 SYSTEMS</span>
+    </div>
+
+    <div class="stack">
+      <article class="proj">
+        <div class="ptop"><div class="l"><span class="cnt mono"><b>01</b> / 03</span><span class="badge">Flagship</span></div><span class="yr mono">2023 – NOW · PRODUCTION</span></div>
+        <div class="pbody">
+          <div>
+            <p class="kick mono">AUTOMATION · C# + SELENIUM WEBDRIVER</p>
+            <h3>Payer Eligibility &amp; Claim Status Automation</h3>
+            <p class="d">Extractors that log in to six US dental insurance portals, check each patient's eligibility, capture claim status and details, store them in SQL Server and enter them into the practice-management system, so staff no longer copy data by hand.</p>
+            <div class="feat"><span>~6,000 records / day</span><span>10 → 2–3 min per record</span><span>Scheduled &amp; on-demand runs</span></div>
+            <div class="tech"><span>C#</span><span>.NET</span><span>Selenium WebDriver</span><span>SQL Server</span><span>Scheduled jobs</span></div>
+          </div>
+          <div class="pipe" role="img" aria-label="Diagram: six payer portals feed Selenium extractors in C#, which store results in SQL Server and enter them into the practice-management system.">
+            <div class="row">
+              <div class="node"><b>Payer portals</b><small>6 US dental insurers</small>
+                <div class="payers"><i>P1</i><i>P2</i><i>P3</i><i>P4</i><i>P5</i><i>P6</i></div></div>
+              <div class="arrow"></div>
+              <div class="node hi"><b>C# extractors</b><small>Selenium WebDriver reads eligibility, claim status &amp; details</small></div>
+              <div class="arrow"></div>
+              <div class="node"><b>SQL Server</b><small>Results stored per patient</small></div>
+            </div>
+            <div class="runs">
+              <div><b>Scheduled</b><small>Payers that run automatically</small></div>
+              <div><b>On-demand</b><small>Payers started manually when needed</small></div>
+            </div>
+            <div class="out">
+              <div><b>Practice-management system</b><small>Values entered automatically</small></div>
+              <div><b>~6,000 records / day</b><small>2–3 min each, down from ~10</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="pfoot mono"><span>DATA FLOW</span><span>Payer portals → C# / Selenium → SQL Server → Practice-management system</span></div>
+      </article>
+
+      <article class="proj">
+        <div class="ptop"><div class="l"><span class="cnt mono"><b>02</b> / 03</span></div><span class="yr mono">PRODUCTION · INTERNAL</span></div>
+        <div class="pbody">
+          <div>
+            <p class="kick mono">REPORTING · C# CONSOLE APPLICATION</p>
+            <h3>File Processing Reports</h3>
+            <p class="d">A C# console application that reports how many files were processed successfully and how many failed, so teams can spot problems quickly instead of checking each file. Alongside it, I designed ASP.NET Core REST APIs with Entity Framework that improved data retrieval efficiency by 20%.</p>
+            <div class="feat"><span>Success &amp; failure counts</span><span>20% faster data retrieval</span><span>Optimised SQL queries</span></div>
+            <div class="tech"><span>C#</span><span>Console application</span><span>ASP.NET Core</span><span>Entity Framework</span><span>SQL Server</span></div>
+          </div>
+          <div class="term" role="img" aria-label="Illustration of a console report showing succeeded and failed file counts.">
+            <div class="bar"><i></i><i></i><i></i><div class="url mono">file-report · console</div></div>
+            <pre class="mono"><span class="pr">&gt;</span> FileReport.exe --today
+Reading processed files...
+
+<span class="ok">✓ Succeeded</span>  <span class="gbar"></span>
+<span class="bad">✗ Failed   </span>  <span class="rbar"></span>
+
+Summary written for the team.
+<span class="pr">&gt;</span> <span class="cur"></span></pre>
+            <div class="note">Illustrative layout</div>
+          </div>
+        </div>
+        <div class="pfoot mono"><span>ARCHITECTURE</span><span>C# console application · ASP.NET Core APIs · SQL Server</span></div>
+      </article>
+
+      <article class="proj">
+        <div class="ptop"><div class="l"><span class="cnt mono"><b>03</b> / 03</span></div><span class="yr mono">PRODUCTION · INTERNAL</span></div>
+        <div class="pbody">
+          <div>
+            <p class="kick mono">WEB APP · .NET FRAMEWORK</p>
+            <h3>Online Assessment Tool</h3>
+            <p class="d">A web tool that lets trainers take tests online, in one place.</p>
+            <div class="feat"><span>Online tests for trainers</span></div>
+            <div class="tech"><span>C#</span><span>.NET Framework</span></div>
+          </div>
+          <div class="browser" role="img" aria-label="Illustration of an online test screen with a multiple-choice question.">
+            <div class="bar"><i></i><i></i><i></i><div class="url mono">assessment · trainer test</div></div>
+            <div class="scr">
+              <h4>Trainer assessment</h4><div class="sub">Illustrative layout</div>
+              <div class="q"><b>Question 4</b>
+                <div class="opt">Option A</div><div class="opt sel">Option B</div><div class="opt">Option C</div>
+              </div>
+              <div class="qfoot"><span>4 of 10 answered</span><em>Next</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="pfoot mono"><span>ARCHITECTURE</span><span>.NET Framework · C#</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="wrap block" id="experience">
+    <div class="sec-head">
+      <div><span class="badge" data-reveal>Experience</span><h2 class="sec-title" data-reveal>One company, growing responsibility<span class="dot">.</span></h2><p class="sec-lede" data-reveal>Joined Medusind Solutions as a .NET Developer in January 2023 and was promoted to Senior Developer in January 2025.</p></div>
+    </div>
+    <div class="tl">
+      <div class="card tli" data-reveal>
+        <div class="h"><h3>Senior Developer</h3><span class="when mono">JAN 2025 – PRESENT</span></div>
+        <div class="org">Medusind Solutions · Chennai</div>
+        <ul>
+          <li>Own the C# and Selenium WebDriver automation that checks insurance eligibility and captures claim status and details across six US dental payer portals.</li>
+          <li>Process about 6,000 patient records a day, cutting handling time from about 10 minutes to 2–3 minutes per record.</li>
+          <li>Store results in SQL Server and enter them into the practice-management system; run extractors on a schedule or on demand.</li>
+          <li>Agree requirements directly with clients and get their approval before delivery; review code and guide colleagues across projects.</li>
+        </ul>
+      </div>
+      <div class="card tli" data-reveal>
+        <div class="h"><h3>.NET Developer</h3><span class="when mono">JAN 2023 – DEC 2024</span></div>
+        <div class="org">Medusind Solutions · Chennai</div>
+        <ul>
+          <li>Designed and developed RESTful APIs with ASP.NET Core and Entity Framework, improving data retrieval efficiency by 20%.</li>
+          <li>Built an online test tool for trainers, and API reports that track success and failure counts for processed files.</li>
+          <li>Integrated APIs with front-end modules alongside cross-functional teams; optimised SQL Server queries to cut execution time.</li>
+          <li>Automated recurring workflows with Microsoft Power Automate, significantly reducing manual work hours.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="wrap block" id="skills">
+    <div class="sec-head">
+      <div><span class="badge" data-reveal>Skills</span><h2 class="sec-title" data-reveal>The tools I use every day<span class="dot">.</span></h2></div>
+    </div>
+    <div class="sk">
+      <div class="card wide" data-reveal><h3>Automation &amp; integration</h3><p>Reading data from third-party websites reliably and moving it into business systems.</p><div class="tech"><span>Selenium WebDriver (C#)</span><span>Web data extraction</span><span>Scheduled extractors</span><span>Third-party portal integration</span><span>Power Automate</span></div></div>
+      <div class="card" data-reveal><h3>Languages</h3><p>Daily and supporting.</p><div class="tech"><span>C#</span><span>SQL</span><span>JavaScript</span><span>C</span><span>C++</span></div></div>
+      <div class="card" data-reveal><h3>.NET</h3><p>APIs and web applications.</p><div class="tech"><span>.NET 6+</span><span>.NET Framework</span><span>ASP.NET Core</span><span>ASP.NET MVC</span><span>Entity Framework</span><span>LINQ</span></div></div>
+      <div class="card" data-reveal><h3>Data</h3><p>Storage and performance.</p><div class="tech"><span>SQL Server</span><span>Query optimisation</span><span>Performance tuning</span></div></div>
+      <div class="card" data-reveal><h3>Web &amp; tools</h3><p>Front end and workflow.</p><div class="tech"><span>REST APIs</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>Visual Studio</span><span>Agile</span></div></div>
+      <div class="card wide" data-reveal><div class="learning"><span class="badge">Currently learning</span><span><b>Microsoft Azure</b>: preparing for upcoming cloud work.</span></div></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="wrap block" id="education">
+    <div class="sec-head">
+      <div><span class="badge" data-reveal>Education</span><h2 class="sec-title" data-reveal>Education &amp; certifications<span class="dot">.</span></h2></div>
+    </div>
+    <div class="edu">
+      <div class="card" data-reveal><span class="yr2 mono">2023 · 84%</span><h3>Master of Computer Applications (MCA)</h3><p>Dr. M.G.R. Educational and Research Institute, Chennai</p></div>
+      <div class="card" data-reveal><span class="yr2 mono">2021 · 83.2%</span><h3>Bachelor of Science (B.Sc)</h3><p>Sri Sarada Mahavidyalayam Arts and Science College for Women</p></div>
+      <div class="card" data-reveal><span class="yr2 mono">CERTIFICATIONS</span><ul><li>DevOps Fundamentals</li><li>AWS Continuous Integration</li><li>Microsoft Power Automate – Workflow Automation</li></ul></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="wrap block" id="contact">
+    <div class="sec-head">
+      <div><span class="badge" data-reveal>Contact</span><h2 class="sec-title" data-reveal>Let's talk about your next system<span class="dot">.</span></h2><p class="sec-lede" data-reveal>Open to senior .NET, automation and integration roles.</p></div>
+    </div>
+    <div class="contact">
+      <div class="card" data-reveal>
+        <small class="mono" style="color:var(--muted)">EMAIL</small>
+        <div class="big">kauselyaarivazhagan2000@gmail.com</div>
+        <div class="row2"><a class="btn acc" href="mailto:kauselyaarivazhagan2000@gmail.com">Send an email <i>↗</i></a><button class="btn" id="copyBtn" type="button">Copy address</button></div>
+      </div>
+      <div class="card" data-reveal>
+        <a class="ch" id="liCard" href="#" target="_blank" rel="noopener"><span>LinkedIn<small>Professional profile</small></span><i>↗</i></a>
+        <a class="ch" href="resume.pdf" target="_blank" rel="noopener"><span>Résumé<small>One page, PDF</small></span><i>↗</i></a>
+        <div class="ch"><span>Location<small>Chennai, India</small></span><i>◎</i></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Kauselya A</span><span class="mono">Senior .NET Developer · Chennai</span></div></footer>
+
+<script>
+(function(){
+  var LINKEDIN = "https://www.linkedin.com/in/kauselya-arivazhagan-a84194243"; /* set to her LinkedIn profile URL */
+  ['liTop','liCard'].forEach(function(id){ var a=document.getElementById(id); if(!a) return; if(LINKEDIN){ a.href=LINKEDIN; } else { a.style.display='none'; } });
+  var b=document.getElementById('copyBtn');
+  if(b) b.addEventListener('click',function(){ try{ navigator.clipboard.writeText('kauselyaarivazhagan2000@gmail.com'); b.textContent='Copied ✓'; setTimeout(function(){b.textContent='Copy address';},1800);}catch(e){} });
+  if(!('IntersectionObserver' in window)){ document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('in');}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.1});
+  document.querySelectorAll('[data-reveal]').forEach(function(e){io.observe(e);});
+  var links=document.querySelectorAll('#pills a'), map={}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){a.classList.remove('active');}); if(map[e.target.id]) map[e.target.id].classList.add('active'); } }); },{rootMargin:'-45% 0px -50% 0px'});
+  ['about','work','experience','skills','contact'].forEach(function(id){ var s=document.getElementById(id); if(s) so.observe(s); });
+})();
+</script>
+</body>
+</html>
